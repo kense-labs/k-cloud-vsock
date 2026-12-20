@@ -1,4 +1,4 @@
-namespace core;
+namespace cloud_vsock_core;
 
 import std;
 

@@ -1,7 +1,7 @@
 namespace cloud_vsock;
 
 import std;
-import .internal.core;
+import .internal.cloud_vsock_core;
 
 struct VsockEndpoint {
     ok:   bool = false,
@@ -22,7 +22,7 @@ fn dial_guest(cid: i64, port: i64, active_conns: i64, max_conns: i64) -> VsockEn
     if cid < 3 {
         return VsockEndpoint { ok: false, rc: 1, .. };
     }
-    if !core::valid_vsock_port(port) || max_conns <= 0 || active_conns < 0 {
+    if !cloud_vsock_core::valid_vsock_port(port) || max_conns <= 0 || active_conns < 0 {
         return VsockEndpoint { ok: false, rc: 2, .. };
     }
     if active_conns >= max_conns {
