@@ -1,6 +1,6 @@
 # k-cloud-vsock
 
-K0995 · 虚机通信通道 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K0995 · 虚机通信通道 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 AF_VSOCK 宿主机至虚机通信通道拨号校验器，强制访客 CID >= 3（拒绝保留 CID 0/1/2）、有效端口与通道并发配额。
 
@@ -11,7 +11,7 @@ AF_VSOCK 宿主机至虚机通信通道拨号校验器，强制访客 CID >= 3�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import cloud_vsock;`：
 
 ```sh
-k add kense-labs/k-cloud-vsock --version "^0.1.0"
+k add kense-labs/k-cloud-vsock --version "^0.1.1"
 k lock
 k audit
 ```
