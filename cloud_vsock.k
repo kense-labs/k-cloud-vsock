@@ -10,7 +10,7 @@ struct VsockEndpoint {
     port: i64  = 0,
 }
 
-fn vsock_diagnostic(rc: i64) -> const u8[:] {
+inline fn vsock_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "reserved_or_invalid_guest_cid"; }
     if rc == 2 { return "invalid_vsock_port"; }
@@ -18,7 +18,7 @@ fn vsock_diagnostic(rc: i64) -> const u8[:] {
     return "unknown_error";
 }
 
-fn dial_guest(cid: i64, port: i64, active_conns: i64, max_conns: i64) -> VsockEndpoint {
+inline fn dial_guest(cid: i64, port: i64, active_conns: i64, max_conns: i64) -> VsockEndpoint {
     if cid < 3 {
         return VsockEndpoint { ok: false, rc: 1, .. };
     }
